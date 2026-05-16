@@ -1,0 +1,227 @@
+/* FakeBet — Base Design System
+   Aesthetic: financial terminal × neon arcade
+   Dark obsidian background, mint green (YES) + hot coral (NO), monospace numerics, sharp display type. */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;500;700&family=Geist:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Surface colors */
+  --bg-deep:       #07080b;
+  --bg-base:       #0c0e13;
+  --bg-elevated:   #131620;
+  --bg-card:       #181c28;
+  --bg-card-hover: #1e2331;
+
+  /* Lines & strokes */
+  --line-faint:    rgba(255, 255, 255, 0.04);
+  --line-soft:     rgba(255, 255, 255, 0.07);
+  --line-medium:   rgba(255, 255, 255, 0.12);
+  --line-strong:   rgba(255, 255, 255, 0.22);
+
+  /* Text */
+  --text-primary:   #f1f3f6;
+  --text-secondary: #a4abbb;
+  --text-tertiary:  #6c7385;
+  --text-faded:     #4a5060;
+
+  /* Brand */
+  --accent:        #f5e663;   /* electric yellow */
+  --accent-dim:    #b8ad42;
+
+  /* Trade colors */
+  --yes:           #41e0a9;   /* mint */
+  --yes-bg:        rgba(65, 224, 169, 0.12);
+  --yes-bg-strong: rgba(65, 224, 169, 0.22);
+  --yes-glow:      rgba(65, 224, 169, 0.45);
+
+  --no:            #ff6166;   /* coral */
+  --no-bg:         rgba(255, 97, 102, 0.12);
+  --no-bg-strong:  rgba(255, 97, 102, 0.22);
+  --no-glow:       rgba(255, 97, 102, 0.45);
+
+  /* Typography */
+  --font-display:  'Bricolage Grotesque', sans-serif;
+  --font-body:     'Geist', system-ui, -apple-system, sans-serif;
+  --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  /* Shadows */
+  --shadow-card:    0 1px 0 var(--line-faint), 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-hover:   0 1px 0 var(--line-soft), 0 16px 48px rgba(0,0,0,0.55);
+  --shadow-glow-y:  0 0 0 1px var(--yes), 0 0 32px var(--yes-glow);
+  --shadow-glow-n:  0 0 0 1px var(--no),  0 0 32px var(--no-glow);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  background: none;
+  border: none;
+  color: inherit;
+  outline: none;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--line-medium); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+/* Utilities */
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.display { font-family: var(--font-display); letter-spacing: -0.02em; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 4px; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .gap-6 { gap: 24px; }
+
+.yes { color: var(--yes); }
+.no  { color: var(--no);  }
+
+/* Pulse animation for live indicator */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(0.85); }
+}
+.live-dot {
+  display: inline-block;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--yes);
+  box-shadow: 0 0 8px var(--yes-glow);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+/* Price up / down flashes */
+@keyframes flash-up   { 0% { background: var(--yes-bg-strong); } 100% { background: transparent; } }
+@keyframes flash-down { 0% { background: var(--no-bg-strong);  } 100% { background: transparent; } }
+.flash-up   { animation: flash-up   0.7s ease-out; }
+.flash-down { animation: flash-down 0.7s ease-out; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  transition: transform 80ms ease, background 120ms ease, border-color 120ms ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #0a0a0a;
+  font-weight: 700;
+}
+.btn-primary:hover { background: #fbf08a; }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line-medium);
+  color: var(--text-primary);
+}
+.btn-outline:hover { border-color: var(--line-strong); background: var(--bg-elevated); }
+
+.btn-yes { background: var(--yes-bg); color: var(--yes); border: 1px solid rgba(65,224,169,0.25); }
+.btn-yes:hover { background: var(--yes-bg-strong); }
+.btn-no  { background: var(--no-bg);  color: var(--no);  border: 1px solid rgba(255,97,102,0.25); }
+.btn-no:hover  { background: var(--no-bg-strong); }
+
+.btn-ghost { color: var(--text-secondary); padding: 8px 12px; }
+.btn-ghost:hover { color: var(--text-primary); background: var(--bg-elevated); }
+
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Pills / chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-soft);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chip-active {
+  background: rgba(245, 230, 99, 0.12);
+  border-color: rgba(245, 230, 99, 0.35);
+  color: var(--accent);
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(5, 5, 8, 0.7);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+  animation: fade-in 200ms ease;
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal {
+  background: var(--bg-base);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 92%; max-width: 440px;
+  animation: slide-up 220ms cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.7);
+}
+
+/* Toast */
+.toast-host {
+  position: fixed;
+  bottom: 24px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 200; pointer-events: none;
+}
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-md);
+  padding: 12px 18px;
+  font-size: 14px;
+  box-shadow: var(--shadow-hover);
+  animation: slide-up 240ms cubic-bezier(0.2,0.9,0.3,1.1);
+  pointer-events: all;
+}
+.toast.success { border-color: rgba(65,224,169,0.45); }
+.toast.error   { border-color: rgba(255,97,102,0.45); }

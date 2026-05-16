@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FakeBet — Prediction markets with pretend money</title>
+<meta name="description" content="A Kalshi-style prediction market game. Trade YES/NO contracts on real-world events with fake money. Start with $1000. Climb the leaderboard." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Geist:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/landing.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5e663'/%3E%3Ctext x='32' y='44' font-size='40' font-family='Arial Black' text-anchor='middle' fill='%230a0a0d'%3EF%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="landing-body">
+
+<!-- Animated trading-floor background -->
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-mesh" aria-hidden="true"></div>
+<div id="ticker-field" class="ticker-field" aria-hidden="true"></div>
+
+<!-- Top header bar -->
+<header class="landing-header">
+  <div class="brand">
+    <div class="brand-mark">F</div>
+    <div class="brand-name">FakeBet</div>
+  </div>
+  <nav class="landing-nav">
+    <a href="#how" class="nav-link">How it works</a>
+    <a href="#markets" class="nav-link">Markets</a>
+    <button id="header-signin" class="btn btn-ghost">Sign in</button>
+  </nav>
+</header>
+
+<!-- Hero -->
+<main class="landing-main">
+  <section class="hero">
+    <div class="eyebrow">
+      <span class="dot-live"></span>
+      <span>Live prediction market · play money only</span>
+    </div>
+    <h1 class="hero-title">
+      Bet on <span class="accent-word">everything.</span><br />
+      Lose <span class="strikethrough">money.</span> Lose pride instead.
+    </h1>
+    <p class="hero-sub">
+      FakeBet is a Kalshi-style trading floor for hundreds of real-world events — politics, crypto, sports, pop culture, weather. You start with <strong>$1,000 in fake money</strong>. Buy YES or NO on a contract. Cash out early or hold to resolution. Climb the leaderboard against your friends.
+    </p>
+
+    <div class="cta-row">
+      <button id="cta-signin" class="btn-google btn-google-lg">
+        <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.4 6.1 29.5 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.4 6.1 29.5 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.3 0 10.1-2 13.8-5.3l-6.4-5.4C29.3 35 26.8 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.3-4 5.8l6.4 5.4c-.4.4 6.8-5 6.8-15.2 0-1.2-.1-2.3-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+      <a href="#how" class="btn btn-outline btn-lg">How it works</a>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-item"><strong>$1,000</strong><span>starting balance</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><strong>240+</strong><span>live markets</span></div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><strong>$0</strong><span>real money. ever.</span></div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="section">
+    <h2 class="section-title">How it works</h2>
+    <div class="howto-grid">
+      <div class="howto-card">
+        <div class="howto-num">01</div>
+        <h3>Pick a market</h3>
+        <p>Every market is a real-world yes/no question. Will SpaceX land Starship by Q3? Will the Fed cut rates next meeting? Pick what you think you know.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">02</div>
+        <h3>Buy YES or NO</h3>
+        <p>Contracts cost 1¢ to 99¢. The price is the market's odds. Buy 100 YES at 40¢ → you've staked $40. If YES wins, you cash $100. If not, you get $0.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">03</div>
+        <h3>Sell early or hold</h3>
+        <p>Prices move every few seconds. Take profits, cut losses, or hold to resolution. Tiny fees, no spread. Just you against the crowd.</p>
+      </div>
+      <div class="howto-card">
+        <div class="howto-num">04</div>
+        <h3>Climb the board</h3>
+        <p>Pick your username. Friends search you. Profile shows your P/L, win rate, and every position you're holding. Last one with money loses bragging rights.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets preview -->
+  <section id="markets" class="section">
+    <h2 class="section-title">A glimpse of the floor</h2>
+    <p class="section-sub">Just a few of the live markets waiting inside.</p>
+    <div id="market-preview" class="preview-grid"></div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="footer-row">
+      <div class="brand small">
+        <div class="brand-mark">F</div>
+        <div class="brand-name">FakeBet</div>
+      </div>
+      <p class="disclaimer">FakeBet is a free play-money game. No real currency, gambling, or wagering. Market outcomes are simulated. Don't bet your house on this.</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Setup-required banner (shown if Firebase isn't configured yet) -->
+<div id="setup-banner" class="setup-banner" hidden>
+  <div class="setup-banner-inner">
+    <strong>⚙ Setup required.</strong>
+    <span>Paste your Firebase config into <code>js/firebase-config.js</code> to enable sign-in. See <code>README.md</code> for the 5-minute setup.</span>
+  </div>
+</div>
+
+<!-- Error banner for sign-in failures -->
+<div id="err-banner" class="err-banner" hidden></div>
+
+<!-- Firebase SDKs (compat, no build step) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+
+<!-- App scripts -->
+<script src="js/firebase-config.js"></script>
+<script src="js/markets-data.js"></script>
+<script src="js/markets-engine.js"></script>
+
+<!-- Minimal Toast shim so auth.js can call Toast.error before app.js loads -->
+<script>
+  window.Toast = {
+    show(msg){ console.log('[toast]', msg); },
+    success(msg){ console.log('[ok]', msg); },
+    error(msg){
+      console.error('[err]', msg);
+      const banner = document.getElementById('err-banner');
+      if (banner) { banner.textContent = msg; banner.hidden = false; setTimeout(()=> banner.hidden = true, 5000); }
+    }
+  };
+</script>
+
+<script src="js/auth.js"></script>
+
+<script>
+(function(){
+  // ---------- Animated ticker background ----------
+  function seededRand(seed){ let s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 0xffffffff; }; }
+
+  function pickMarkets(n){
+    const cat = window.MARKET_CATALOG || [];
+    if (!cat.length) return [];
+    const rnd = seededRand(99);
+    const shuffled = cat.slice().sort(()=> rnd() - 0.5);
+    return shuffled.slice(0, n);
+  }
+
+  function buildTickers(){
+    const field = document.getElementById('ticker-field');
+    if (!field) return;
+    const markets = pickMarkets(22);
+    const rnd = seededRand(7);
+    const frag = document.createDocumentFragment();
+    markets.forEach((m, i) => {
+      const price = (window.PriceEngine ? window.PriceEngine.getLivePrice(m) : m.yesPrice);
+      const startX = (rnd() * 110 - 5).toFixed(1) + 'vw';
+      const endX = (rnd() * 110 - 5).toFixed(1) + 'vw';
+      const rot = (rnd() * 8 - 4).toFixed(2) + 'deg';
+      const delay = (rnd() * 28).toFixed(1) + 's';
+      const dur = (24 + rnd() * 14).toFixed(1) + 's';
+      const up = rnd() > 0.5;
+      const el = document.createElement('div');
+      el.className = 'ticker';
+      el.style.setProperty('--start-x', startX);
+      el.style.setProperty('--end-x', endX);
+      el.style.setProperty('--rot', rot);
+      el.style.animationDelay = delay;
+      el.style.animationDuration = dur;
+      el.innerHTML = `
+        <div class="ticker-cat">${m.category}</div>
+        <div class="ticker-title">${m.title}</div>
+        <div class="ticker-row">
+          <div class="ticker-price ${up ? 'up' : 'down'}">${price}¢</div>
+          <div class="ticker-side">${up ? 'YES' : 'NO'}</div>
+        </div>
+      `;
+      frag.appendChild(el);
+    });
+    field.appendChild(frag);
+  }
+
+  // ---------- Market preview cards ----------
+  function buildPreview(){
+    const grid = document.getElementById('market-preview');
+    if (!grid) return;
+    const markets = pickMarkets(6);
+    const html = markets.map(m => {
+      const price = (window.PriceEngine ? window.PriceEngine.getLivePrice(m) : m.yesPrice);
+      const noPrice = 100 - price;
+      return `
+        <div class="preview-card">
+          <div class="pc-cat">${m.category}</div>
+          <div class="pc-title">${m.title}</div>
+          <div class="pc-row">
+            <div class="pc-side yes"><span>YES</span><strong>${price}¢</strong></div>
+            <div class="pc-side no"><span>NO</span><strong>${noPrice}¢</strong></div>
+          </div>
+        </div>`;
+    }).join('');
+    grid.innerHTML = html;
+  }
+
+  // ---------- Auth wiring ----------
+  function wireAuth(){
+    const setupBanner = document.getElementById('setup-banner');
+    const ctaBtn = document.getElementById('cta-signin');
+    const headerBtn = document.getElementById('header-signin');
+
+    if (!window.FIREBASE_CONFIGURED) {
+      setupBanner.hidden = false;
+      const handler = (e) => {
+        e.preventDefault();
+        setupBanner.scrollIntoView({behavior: 'smooth'});
+        setupBanner.classList.add('flash');
+        setTimeout(()=> setupBanner.classList.remove('flash'), 1200);
+      };
+      ctaBtn.addEventListener('click', handler);
+      headerBtn.addEventListener('click', handler);
+      return;
+    }
+
+    const onSignIn = async () => {
+      try {
+        ctaBtn.disabled = true;
+        ctaBtn.classList.add('is-loading');
+        await window.Auth.signInWithGoogle();
+        // Auth.onChange below redirects to app.html
+      } catch (err) {
+        console.error(err);
+        alert('Sign-in failed: ' + (err.message || err));
+        ctaBtn.disabled = false;
+        ctaBtn.classList.remove('is-loading');
+      }
+    };
+    ctaBtn.addEventListener('click', onSignIn);
+    headerBtn.addEventListener('click', onSignIn);
+
+    // Redirect to app once signed in
+    window.Auth.onChange(function(user){
+      if (user) {
+        window.location.href = 'app.html';
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    buildTickers();
+    buildPreview();
+    wireAuth();
+  });
+})();
+</script>
+
+</body>
+</html>
